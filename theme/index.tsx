@@ -1,4 +1,6 @@
+import { useLocation } from '@rspress/core/runtime';
 import {
+  Banner,
   DocLayout as BasicDocLayout,
   HomeHero as BasicHomeHero,
   HomeLayout as BasicHomeLayout,
@@ -16,6 +18,12 @@ import { BlogBackButton } from './components/BlogBackButton';
 import { HeroInteractive } from './components/HeroInteractive';
 import { HomeSections } from './components/HomeSections';
 import { ToolStack } from './components/ToolStack';
+import { PresetOutline } from './components/PresetDocChrome';
+import { defaultThemePresetId, themePresets } from './presets/registry';
+import {
+  useThemePreset,
+  ThemePresetProvider,
+} from './presets/ThemePresetProvider';
 import './index.css';
 
 function HomeLayout(props: HomeLayoutProps) {
@@ -42,12 +50,38 @@ const HomeHero = ({ image: _, ...otherProps }: HomeHeroProps) => {
   return <BasicHomeHero image={<HeroInteractive />} {...otherProps} />;
 };
 
-const Layout = () => {
-  return (
-    <CssModificationProvider>
+const Layout = () => (
+  <CssModificationProvider>
+    <ThemePresetProvider
+      presets={themePresets}
+      defaultPresetId={defaultThemePresetId}
+    >
       <CssStyleSync />
-      <SlotPreviewLayout beforeNavTitle={<NavIcon />} />
-    </CssModificationProvider>
+      <WebsiteLayout />
+    </ThemePresetProvider>
+  </CssModificationProvider>
+);
+
+function WebsiteLayout() {
+  const { pathname } = useLocation();
+  const { activePreset, activeModule } = useThemePreset();
+  const isHomePage = pathname === '/' || pathname === '/zh/';
+
+  return (
+    <SlotPreviewLayout
+      layout={activeModule?.Layout}
+      themeKey={activePreset.id}
+      beforeNav={
+        isHomePage ? (
+          <Banner
+            href={'https://github.com/dragomano/rspress-russian'}
+            message={'Поставьте лайк репозиторию перевода'}
+            storageKey="rp-banner-rspress-custom-theme-v2-closed"
+          />
+        ) : null
+      }
+      beforeNavTitle={<NavIcon />}
+    />
   );
 };
 
@@ -66,4 +100,4 @@ const DocLayout = (props: DocLayoutProps) => {
 };
 
 export * from '@rspress/core/theme-original';
-export { DocLayout, HomeHero, HomeLayout, Layout, Callout, Prompt, Tag };
+export { DocLayout, HomeHero, HomeLayout, Layout, Callout, PresetOutline as Outline, Prompt, Tag };

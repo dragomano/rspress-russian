@@ -30,7 +30,7 @@
       "@theme/*": ["theme/*"]
     }
   },
-  "include": ["docs", "theme", "rspress.config.ts"],
+  "include": ["docs", "theme", "themes", "rspress.config.ts"],
   "mdx": {
     "checkMdx": true
   }
