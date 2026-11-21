@@ -44,11 +44,12 @@ import { CodeBlockRuntime } from '@rspress/core/theme';
 
 ## Использование опций shiki
 
-Вот пример использования трансформера для подсветки строк:
+Нотации для подсветки строк и слов, diff, фокуса и аннотаций ошибок и предупреждений работают по умолчанию. Используйте `shikiOptions.transformers`, чтобы добавить собственные трансформеры или переопределить встроенный трансформер по его `name`.
+
+Вот пример подсветки строк без дополнительной настройки:
 
 ```mdx title="foo.mdx"
 import { CodeBlockRuntime } from '@rspress/core/theme';
-import { transformerNotationHighlight } from '@shikijs/transformers';
 
 <CodeBlockRuntime
   lang="ts"
@@ -57,13 +58,8 @@ import { transformerNotationHighlight } from '@shikijs/transformers';
 // [\!code highlight:1]
 console.log('Highlighted');
 console.log('Not highlighted');`}
-  shikiOptions={{
-    transformers: [transformerNotationHighlight()],
-  }}
 />
 ```
-
-import { transformerNotationHighlight } from '@shikijs/transformers';
 
 <CodeBlockRuntime
   lang="ts"
@@ -72,9 +68,6 @@ import { transformerNotationHighlight } from '@shikijs/transformers';
 // [!code highlight:1]
 console.log('Highlighted');
 console.log('Not highlighted');`}
-  shikiOptions={{
-    transformers: [transformerNotationHighlight()],
-  }}
 />
 
 ## Импорт содержимого файлов
