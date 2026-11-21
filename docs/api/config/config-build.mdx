@@ -210,6 +210,59 @@ const shikiOptions = {
 
 Настройка параметров, связанных с Shiki. Подробнее см. [RehypeShikiOptions](https://github.com/shikijs/shiki/blob/main/packages/rehype/src/types.ts).
 
+#### markdown.shiki.transformers
+
+- **Тип**: `import('shiki').ShikiTransformer[]`
+- **По умолчанию**:
+
+```ts
+import {
+  transformerNotationDiff,
+  transformerNotationErrorLevel,
+  transformerNotationFocus,
+  transformerNotationHighlight,
+  transformerNotationWordHighlight,
+  transformerRemoveNotationEscape,
+} from '@shikijs/transformers';
+
+const transformers = [
+  transformerNotationHighlight(),
+  transformerNotationWordHighlight(),
+  transformerNotationDiff(),
+  transformerNotationFocus(),
+  transformerNotationErrorLevel(),
+  transformerRemoveNotationEscape(),
+];
+```
+
+Эти значения по умолчанию применяются и к `CodeBlockRuntime`. Экранируйте аннотации вида `[\!code ...]`, чтобы отображать их буквально.
+
+Пользовательские трансформеры выполняются перед трансформерами нотаций по умолчанию. Пользовательский трансформер с тем же именем `name` заменяет соответствующий трансформер по умолчанию, остальные сохраняются. Установка `transformers: []` оставляет трансформеры по умолчанию включёнными.
+
+Импортируйте трансформеры напрямую из `@rspress/core/shiki-transformers`, не устанавливая `@shikijs/transformers` отдельно. Например, добавьте `transformerMetaWordHighlight`, чтобы подсвечивать слова с помощью `/word/` в атрибутах метаданных блока кода:
+
+```ts title="rspress.config.ts"
+import { defineConfig } from '@rspress/core';
+import { transformerMetaWordHighlight } from '@rspress/core/shiki-transformers';
+
+export default defineConfig({
+  markdown: {
+    shiki: {
+      transformers: [transformerMetaWordHighlight()],
+    },
+  },
+});
+```
+
+````md
+```ts /message/
+const message = 'Привет, Rspress!';
+console.log(message);
+```
+````
+
+Примеры нотаций и другие трансформеры см. в разделе [Трансформеры Shiki](/guide/use-mdx/code-blocks#shiki-transformers).
+
 ### markdown.link
 
 - **Тип**:
