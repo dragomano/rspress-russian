@@ -111,10 +111,7 @@ const HelloCodeBlockTitle = props => {
 
 ## Подсветка отдельных строк \{#notation-line-highlight}
 
-Вы можете подсвечивать отдельные строки кода с помощью [трансформеров Shiki](#shiki-transformers) и специального трансформера `transformerNotationHighlight`, а также комментариев вида `// [!code highlight]`:
-
-<Tabs>
-<Tab label="Code">
+Используйте комментарии `// [!code highlight]`, чтобы подсвечивать строки кода. Этот синтаксис включён по умолчанию — настраивать трансформеры не нужно.
 
 ````mdx
 ```ts
@@ -125,25 +122,6 @@ console.log('Подсвечено');
 console.log('Подсвечено');
 ```
 ````
-
-</Tab>
-<Tab label="rspress.config.ts">
-
-```ts
-import { defineConfig } from '@rspress/core';
-import { transformerNotationHighlight } from '@shikijs/transformers';
-
-export default defineConfig({
-  markdown: {
-    shiki: {
-      transformers: [transformerNotationHighlight()],
-    },
-  },
-});
-```
-
-</Tab>
-</Tabs>
 
 Это отображается как:
 
@@ -410,14 +388,29 @@ function test() {
 
 Rspress использует [Shiki](https://shiki.style) для подсветки кода на этапе компиляции, что даёт широкие возможности по кастомизации блоков кода.
 
-Вы можете подключать собственные [трансформеры Shiki](https://shiki.style/guide/transformers.html) через опцию [`markdown.shiki.transformers`](../../api/config/config-build.mdx#markdownshiki) — это позволяет получать более богатые эффекты в блоках кода.
+Rspress включает несколько встроенных трансформеров из пакета [@shikijs/transformers](https://shiki.style/packages/transformers). Вы также можете добавить собственные трансформеры через [`markdown.shiki.transformers`](../../api/config/config-build.mdx#markdownshikitransformers).
 
-Помимо уже упомянутого выше [transformerNotationHighlight](#notation-line-highlight), Rspress по умолчанию включает следующие трансформеры из пакета [@shikijs/transformers](https://shiki.style/packages/transformers):
+### transformerNotationWordHighlight
+
+Используйте `// [!code word:text]`, чтобы подсвечивать совпадающие слова:
+
+````mdx
+```ts
+// [\!code word:message]
+const message = 'Привет';
+console.log(message);
+```
+````
+
+Отображается так:
+
+```ts
+// [!code word:message]
+const message = 'Привет';
+console.log(message);
+```
 
 ### transformerNotationDiff
-
-<Tabs>
-<Tab label="Syntax">
 
 ````mdx
 ```ts
@@ -426,24 +419,6 @@ console.log('добавлено'); // [\!code ++]
 console.log('без изменений');
 ```
 ````
-
-</Tab>
-<Tab label="rspress.config.ts">
-
-```ts
-import { defineConfig } from '@rspress/core';
-import { transformerNotationDiff } from '@shikijs/transformers';
-export default defineConfig({
-  markdown: {
-    shiki: {
-      transformers: [transformerNotationDiff()],
-    },
-  },
-});
-```
-
-</Tab>
-</Tabs>
 
 Это отображается как:
 
@@ -455,34 +430,14 @@ console.log('без изменений');
 
 ### transformerNotationErrorLevel
 
-<Tabs>
-<Tab label="Syntax">
-
 ````mdx
 ```ts
 console.log('Без ошибок и предупреждений');
 console.error('Ошибка'); // [\!code error]
 console.warn('Предупреждение'); // [\!code warning]
+console.info('Информация'); // [\!code info]
 ```
 ````
-
-</Tab>
-<Tab label="rspress.config.ts">
-
-```ts
-import { defineConfig } from '@rspress/core';
-import { transformerNotationErrorLevel } from '@shikijs/transformers';
-export default defineConfig({
-  markdown: {
-    shiki: {
-      transformers: [transformerNotationErrorLevel()],
-    },
-  },
-});
-```
-
-</Tab>
-</Tabs>
 
 Это отображается как:
 
@@ -490,12 +445,10 @@ export default defineConfig({
 console.log('Без ошибок и предупреждений');
 console.error('Ошибка'); // [!code error]
 console.warn('Предупреждение'); // [!code warning]
+console.info('Информация'); // [!code info]
 ```
 
 ### transformerNotationFocus
-
-<Tabs>
-<Tab label="Syntax">
 
 ````mdx
 ```ts
@@ -504,24 +457,6 @@ console.log('С фокусом'); // [\!code focus]
 console.log('Без фокуса');
 ```
 ````
-
-</Tab>
-<Tab label="rspress.config.ts">
-
-```ts
-import { defineConfig } from '@rspress/core';
-import { transformerNotationFocus } from '@shikijs/transformers';
-export default defineConfig({
-  markdown: {
-    shiki: {
-      transformers: [transformerNotationFocus()],
-    },
-  },
-});
-```
-
-</Tab>
-</Tabs>
 
 Это отображается как:
 
@@ -550,7 +485,6 @@ const str: string = 1;
 
 ```mdx title="foo.mdx"
 import { CodeBlockRuntime } from '@rspress/core/theme';
-import { transformerNotationHighlight } from '@shikijs/transformers';
 
 <CodeBlockRuntime
   lang="ts"
@@ -559,14 +493,10 @@ import { transformerNotationHighlight } from '@shikijs/transformers';
 // [\!code highlight:1]
 console.log('Подсвечено');
 console.log('Не подсвечено');`}
-  shikiOptions={{
-    transformers: [transformerNotationHighlight()],
-  }}
 />
 ```
 
 import { CodeBlockRuntime } from '@rspress/core/theme';
-import { transformerNotationHighlight } from '@shikijs/transformers';
 
 <CodeBlockRuntime
   lang="ts"
@@ -575,9 +505,6 @@ import { transformerNotationHighlight } from '@shikijs/transformers';
 // [!code highlight:1]
 console.log('Подсвечено');
 console.log('Не подсвечено');`}
-  shikiOptions={{
-    transformers: [transformerNotationHighlight()],
-  }}
 />
 
 :::warning Предупреждение
