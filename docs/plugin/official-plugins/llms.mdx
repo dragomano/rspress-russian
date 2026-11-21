@@ -61,7 +61,7 @@ export default defineConfig({
     // Или с пользовательскими настройками:
     // llmsUI: {
     //   injectLlmsHint: false, // Отключить подсказку с директивой для LLM в HTML/Markdown
-    //   viewOptions: ['markdownLink', 'chatgpt', 'claude'],
+    //   viewOptions: ['markdownLink', 'viewMarkdown', 'chatgpt', 'claude'],
     //   placement: 'outline', // Отображать в панели оглавления вместо размещения под заголовком H1
     // },
   },
@@ -386,6 +386,7 @@ type LlmsViewOptionsItem =
       icon?: React.ReactNode;
     }
   | 'markdownLink'
+  | 'viewMarkdown'
   | 'chatgpt'
   | 'claude';
 
@@ -411,13 +412,14 @@ type LlmsViewOptionsItem =
       icon?: React.ReactNode;
     }
   | 'markdownLink'
+  | 'viewMarkdown'
   | 'chatgpt'
   | 'claude';
 ```
 
-- **Значение по умолчанию**: `['markdownLink', 'chatgpt', 'claude']`
+- **Значение по умолчанию**: `['markdownLink', 'viewMarkdown', 'chatgpt', 'claude']`
 
-Настраивает параметры в выпадающем меню. По умолчанию поддерживаются «Скопировать ссылку Markdown», [ChatGPT](https://chatgpt.com/) и [Claude](https://claude.ai).
+Настраивает параметры в выпадающем меню. По умолчанию поддерживаются «Скопировать ссылку Markdown», «Посмотреть как Markdown» (открывает Markdown-файл в новой вкладке), [ChatGPT](https://chatgpt.com/) и [Claude](https://claude.ai).
 
 ## Одновременная генерация нескольких групп `llms.txt` \{#group}
 
