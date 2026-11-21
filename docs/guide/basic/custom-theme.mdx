@@ -7,13 +7,16 @@ description: Настраивайте тему с помощью CSS-перем�
 import { Prompt } from '@rspress/core/theme';
 import { SlotPreviewToggle } from '@components/SlotPreview';
 
-<Prompt custom>
+<Prompt
+  title="Создайте кастомную тему в один клик"
+  description="Отправьте этот промпт вашему ИИ-агенту, чтобы он помог вам спроектировать и собрать кастомную тему."
+  prompt={`Ориентируйтесь на официальное руководство по кастомным темам https://rspress.rs/guide/basic/custom-theme.md и помогите мне создать кастомную тему для текущего проекта Rspress:
 
-Если вы используете ИИ-агента для программирования, установите навык [`rspress-custom-theme`](https://github.com/rstackjs/agent-skills#rspress-custom-theme), чтобы он мог помочь вам сгенерировать новую тему с нуля.
+1. Выполните \`npx skills add rstackjs/agent-skills --skill rspress-custom-theme\`, чтобы установить навык \`rspress-custom-theme\`.
+2. Используйте навык \`rspress-custom-theme\`, чтобы разобраться в содержимом проекта и моих предпочтениях по стилю, затем спроектируйте и реализуйте тему.`}
+   />
 
-Дополнительную информацию о разработке с помощью ИИ в Rspress см. на [странице ИИ](../start/ai.mdx).
-
-</Prompt>
+{/* Keep this list separate from the numbered steps in the prompt. */}
 
 1. Для CSS Rspress предоставляет [CSS-переменные](#css-variables) и [BEM-классы](#bem-classname) для настройки.
 
