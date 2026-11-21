@@ -28,6 +28,11 @@
     "text": "Версия",
     "items": [
       {
+        "text": "Примеры сайтов",
+        "link": "/showcase",
+        "activeMatch": "/showcase"
+      },
+      {
         "text": "Журнал изменений (GitHub)",
         "link": "https://github.com/web-infra-dev/rspress/releases"
       },
