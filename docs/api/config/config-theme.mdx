@@ -590,7 +590,8 @@ type LlmsUI =
   | boolean
   | {
       injectLlmsHint?: boolean;
-      viewOptions?: false | Array<'markdownLink' | 'chatgpt' | 'claude'>;
+      viewOptions?:
+        false | Array<'markdownLink' | 'viewMarkdown' | 'chatgpt' | 'claude'>;
       placement?: 'title' | 'outline';
     };
 ```
@@ -615,7 +616,7 @@ export default defineConfig({
   themeConfig: {
     llmsUI: {
       injectLlmsHint: true,
-      viewOptions: ['markdownLink', 'chatgpt', 'claude'],
+      viewOptions: ['markdownLink', 'viewMarkdown', 'chatgpt', 'claude'],
       placement: 'outline',
     },
   },
@@ -666,12 +667,13 @@ export default defineConfig({
 
 ### viewOptions
 
-- **Тип**: `false | Array<'markdownLink' | 'chatgpt' | 'claude'>`
-- **По умолчанию**: `['markdownLink', 'chatgpt', 'claude']`
+- **Тип**: `false | Array<'markdownLink' | 'viewMarkdown' | 'chatgpt' | 'claude'>`
+- **По умолчанию**: `['markdownLink', 'viewMarkdown', 'chatgpt', 'claude']`
 
 Опции для выпадающего меню `LlmsViewOptions`. Встроенные варианты включают:
 
 - `'markdownLink'`: Копировать ссылку на markdown-файл
+- `'viewMarkdown'`: Открыть Markdown-файл страницы в новой вкладке
 - `'chatgpt'`: Открыть в ChatGPT
 - `'claude'`: Открыть в Claude
 
