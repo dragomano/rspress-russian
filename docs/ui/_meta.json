@@ -3,6 +3,7 @@
     "type": "section-header",
     "label": "Тема"
   },
+  "themes",
   {
     "type": "file",
     "label": "Переменные CSS",
