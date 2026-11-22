@@ -23,9 +23,6 @@ export default defineConfig({
     light: '/rspress-light-logo.png',
     dark: '/rspress-dark-logo.png',
   },
-  route: {
-    cleanUrls: true,
-  },
   markdown: {
     shiki: {
       langs: [
@@ -52,7 +49,6 @@ export default defineConfig({
       checkDeadLinks: {
         excludes: ['/og-image.png', '/llms-full.txt'],
       },
-      checkAnchors: true,
     },
   },
   plugins: [
@@ -61,6 +57,9 @@ export default defineConfig({
     pluginFileTree(),
   ],
   builderConfig: {
+    output: {
+      module: true,
+    },
     splitChunks: {
       cacheGroups: {
         // Avoid duplicating the global FileTree component in route chunks.
@@ -113,8 +112,7 @@ export default defineConfig({
     },
     footer: {
       message:
-        '<p><a href="https://github.com/dragomano/rspress-russian">Поставьте лайк репозиторию перевода</a></p>',
+        '<p>Лицензия: MIT для кода, CC BY-NC-SA 4.0 для контента.</p>',
     },
   },
-  llms: true,
 });
