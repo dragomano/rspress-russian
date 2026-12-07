@@ -1,5 +1,5 @@
 ---
-description: 'Базовые параметры конфигурации Rspress, включая метаданные сайта, локали, маршруты и поиск.'
+description: 'Базовые параметры конфигурации Rspress, включая метаданные сайта, локали, маршруты, карты сайта и поиск.'
 ---
 
 import { VersionBadge } from '@components/VersionBadge';
@@ -378,10 +378,19 @@ export default defineConfig({
 
 ## head
 
-- **Тип**: `string` | `[string, Record<string, string>]` | `(route) => string | [string, Record<string, string>] | undefined`
-- Можно дополнять на отдельной странице через [метаданные](./config-frontmatter.mdx#head)
+- **Тип**:
 
-Добавляет дополнительные элементы в HTML-элемент `<head>` страницы при продакшен-сборке.
+```ts
+(
+  | string
+  | [string, Record<string, string>]
+  | ((route: RouteMeta) => string | [string, Record<string, string>] | undefined)
+)[]
+```
+
+- **По умолчанию**: `undefined` (без дополнительных тегов)
+
+Добавляет дополнительные элементы в HTML-элемент `<head>` страницы при продакшен-сборке. Дополнять на отдельной странице можно через [метаданные](./config-frontmatter.mdx#head).
 
 ```ts title="rspress.config.ts"
 import { defineConfig } from '@rspress/core';
@@ -408,8 +417,8 @@ export default defineConfig({
 
 ## globalStyles
 
-- **Тип:** `string`
-- **По умолчанию:** `undefined`
+- **Тип**: `string`
+- **По умолчанию**: `undefined`
 
 Добавляет глобальные стили из указанного файла стилей. Например:
 
@@ -436,6 +445,8 @@ export default defineConfig({
 - **По умолчанию**: `true`
 
 Генерирует `sitemap.xml` в выходной директории при продакшен-сборке. Эта функция встроена в Rspress и не требует плагина. Она также работает, когда `ssg` равно `false`. Существующие файлы sitemap, скопированные из директории `public`, сохраняются. Сгенерированные URL следуют настройке `route.cleanUrls`.
+
+По умолчанию Rspress добавляет тег `<link rel="sitemap">` в HTML-элемент `<head>` каждой страницы, в том числе когда карта сайта скопирована из директории `public`. Установите [`sitemap.discovery.linkTag`](#sitemapdiscoverylinktag) в `false`, чтобы убрать тег, не отключая генерацию карты сайта.
 
 Настройте [`siteOrigin`](#siteorigin), чтобы карта сайта содержала абсолютные URL. Rspress объединяет `siteOrigin`, [`base`](#base) и путь маршрута каждой страницы:
 
@@ -499,6 +510,9 @@ export interface SitemapOptions {
   customMaps?: CustomMaps;
   defaultPriority?: Priority;
   defaultChangeFreq?: ChangeFreq;
+  discovery?: {
+    linkTag?: boolean | { rel?: string; type?: string; href?: string };
+  };
 }
 ```
 
@@ -551,6 +565,13 @@ export default defineConfig({
 
 Значение `priority` по умолчанию для каждой страницы — от `'0.0'` до `'1.0'` с шагом `0.1`. Для корневого маршрута `/` используется `'1.0'`. Используйте `customMaps`, чтобы переопределить его для конкретной страницы.
 
+### sitemap.discovery.linkTag
+
+- **Тип**: `boolean | { rel?: string; type?: string; href?: string }`
+- **По умолчанию**: `true`
+
+Управляет тегом ссылки на карту сайта в продакшен-сборках. Передайте объект, чтобы переопределить его атрибуты. По умолчанию `rel` — `'sitemap'`, `type` — `'application/xml'`, а `href` указывает на `sitemap.xml` относительно [`sitemap.siteUrl`](#sitemapsiteurl) или настроенных `siteOrigin` и `base`. Без origin ссылка использует путь с префиксом базового пути, например `/docs/sitemap.xml`.
+
 ## mediumZoom
 
 - **Тип**: `boolean` | `{ selector?: string }`
@@ -580,12 +601,17 @@ export default defineConfig({
 - **Тип**:
 
 ```ts
-type SearchOptions = {
-  searchHooks?: string;
-  versioned?: boolean;
-  codeBlocks?: boolean;
-};
+type SearchOptions =
+  | false
+  | {
+      mode?: 'local';
+      searchHooks?: string;
+      versioned?: boolean;
+      codeBlocks?: boolean;
+    };
 ```
+
+- **По умолчанию**: `undefined` (используются встроенные настройки поиска)
 
 :::tip
 Чтобы исключить отдельную страницу из поискового индекса, установите [`search: false`](/api/config/config-frontmatter#search) в её метаданных.
@@ -684,7 +710,8 @@ import GlobalUIComponents from '@fragments/global-ui-components.mdx';
 
 ## multiVersion
 
-- **Тип**: `{ default: string; versions: string[] }`
+- **Тип**: `{ default?: string; versions: string[] }`
+- **По умолчанию**: `undefined` (без версионирования)
 
 Включите поддержку нескольких версий с помощью `multiVersion`. Например:
 
@@ -703,7 +730,8 @@ export default defineConfig({
 
 ## route
 
-- **Тип**: `Object`
+- **Тип**: `RouteOptions`
+- **По умолчанию**: `undefined` (используются значения по умолчанию для маршрутов, перечисленные ниже)
 
 Пользовательская настройка маршрутов.
 
@@ -882,11 +910,15 @@ export default defineConfig({
 - **Тип**: `'auto' | 'never' | 'only-default-lang'`
 - **По умолчанию**: `'auto'`
 
-Управляет перенаправлением новых посетителей на ближайшую настроенную локаль на основе `window.navigator.language`:
+Управляет тем, переключает ли Rspress язык, когда посетитель открывает страницу:
 
-- `auto`: Перенаправлять с любой локали на ближайшую настроенную локаль.
+- `auto`: Автоматически перенаправлять посетителей на выбранный язык следующим образом.
+  1. **При каждом открытии страницы**: если нет сохранённого языка, который можно использовать, Rspress сверяет языковые настройки браузера с [`locales`](#locales) сайта. `navigator.language` — это наиболее предпочтительный язык браузера. Если `navigator.languages` содержит список, начинающийся с этого языка, Rspress перебирает языки по порядку. Иначе используется только наиболее предпочтительный язык. Например, `en-US` может совпасть с `en`, если сайт не предлагает `en-US`.
+     - **Если у страницы есть перевод на найденный язык**: открывается этот перевод, а автоматический выбор не сохраняется.
+     - **Если у страницы нет перевода на найденный язык**: посетитель остаётся на запрошенной странице. То же самое происходит, если ни один из языков браузера не подходит.
+  2. **Когда посетитель переключает язык**: Rspress сохраняет выбор в `localStorage` браузера, когда посетитель переключает язык через языковое меню сайта. При следующих визитах сохранённый выбор имеет приоритет над настройками браузера, пока он остаётся в `locales`. Даже ссылка на другом языке перенаправляет, если у страницы есть перевод на сохранённый язык. Иначе посетитель остаётся на запрошенной странице.
 - `never`: Отключить автоматические перенаправления на локаль.
-- `only-default-lang`: Перенаправлять только при открытии посетителем локали по умолчанию.
+- `only-default-lang`: Пытаться перенаправить только при первом визите и только если посетитель открывает страницу на языке сайта по умолчанию. Этот режим сопоставляет только основной код языка из `navigator.language`, например `en` из `en-US`.
 
 :::tip Предпочтительны перенаправления на стороне сервера
 
@@ -1024,7 +1056,8 @@ export default {
 
 ## languageParity
 
-- **Тип**: `Object`
+- **Тип**: `{ enabled?: boolean; include?: string[]; exclude?: string[] }`
+- **По умолчанию**: `undefined` (проверки языкового паритета отключены)
 
 Сканирует файлы `md` и `mdx` в корне документации, чтобы выявлять отсутствующие языковые версии и обеспечивать согласованность локализаций.
 
