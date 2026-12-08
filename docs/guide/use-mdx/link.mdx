@@ -58,7 +58,7 @@ import { Tabs, Tab } from '@rspress/core/theme';
 
 :::tip Подсказка
 
-При использовании абсолютных путей корневой директорией считается [`docs`](/api/config/config-basic#root). Если в проекте включена [интернационализация](/guide/basic/i18n) или [мультиверсионность](/guide/basic/multi-version), параметр [`markdown.link.autoPrefix`](/api/config/config-build#markdownlinkautoprefix) автоматически добавляет нужные префиксы, поэтому папку с языком в ссылках можно опускать.
+При использовании абсолютных путей корневой директорией считается [`docs`](/api/config/config-basic#root). Если в проекте включена [интернационализация](/guide/basic/i18n) или [мультиверсионность](/guide/basic/multi-version), параметр [`markdown.link.autoPrefix`](/api/config/config-markdown#markdownlinkautoprefix) автоматически добавляет нужные префиксы, поэтому папку с языком в ссылках можно опускать.
 
 Например:
 
@@ -106,7 +106,7 @@ URL-формат использует URL-адреса маршрутов для
 
 :::tip Подсказка
 
-При использовании абсолютных путей корневой директорией считается [`docs`](/api/config/config-basic#root). Если в проекте включена [интернационализация](/guide/basic/i18n) или [мультиверсионность](/guide/basic/multi-version), параметр [`markdown.link.autoPrefix`](/api/config/config-build#markdownlinkautoprefix) автоматически добавляет нужные префиксы, поэтому папку с языком в ссылках можно опускать.
+При использовании абсолютных путей корневой директорией считается [`docs`](/api/config/config-basic#root). Если в проекте включена [интернационализация](/guide/basic/i18n) или [мультиверсионность](/guide/basic/multi-version), параметр [`markdown.link.autoPrefix`](/api/config/config-markdown#markdownlinkautoprefix) автоматически добавляет нужные префиксы, поэтому папку с языком в ссылках можно опускать.
 
 Например:
 
@@ -222,7 +222,7 @@ Rspress поддерживает якорную навигацию в ссылк
 
 При поддержке сайтов документации часто появляются битые ссылки. Rspress предоставляет функцию проверки битых ссылок, чтобы решить эту неприятную проблему обслуживания.
 
-Настройте проверку через параметр [markdown.link.checkDeadLinks](/api/config/config-build#markdownlinkcheckdeadlinks) — неработающие ссылки будут обнаруживаться автоматически.
+Настройте проверку через параметр [markdown.link.checkDeadLinks](/api/config/config-markdown#markdownlinkcheckdeadlinks) — неработающие ссылки будут обнаруживаться автоматически.
 
 ```ts title="rspress.config.ts"
 import { defineConfig } from '@rspress/core';
@@ -240,7 +240,7 @@ export default defineConfig({
 
 Rspress также может проверять, существуют ли якоря внутренних ссылок на целевой странице. Проверяются якоря на текущей странице, относительные и абсолютные ссылки, но якоря внешних URL пропускаются.
 
-Проверка якорей включена по умолчанию. Установите [markdown.link.checkAnchors](/api/config/config-build#markdownlinkcheckanchors) в `false`, чтобы отключить её:
+Проверка якорей включена по умолчанию. Установите [markdown.link.checkAnchors](/api/config/config-markdown#markdownlinkcheckanchors) в `false`, чтобы отключить её:
 
 ```ts title="rspress.config.ts"
 import { defineConfig } from '@rspress/core';
@@ -258,7 +258,7 @@ export default defineConfig({
 
 Аналогично проверке битых ссылок, Rspress также может проверять ссылки на изображения в документации. Это позволяет обнаруживать изображения, которые ссылаются на несуществующие локальные файлы, включая как относительные пути, так и абсолютные пути, ссылающиеся на каталог `public`.
 
-Настройте проверку с помощью [markdown.image.checkDeadImages](/api/config/config-build#markdownimagecheckdeadimages) для автоматической проверки неработающих изображений.
+Настройте проверку с помощью [markdown.image.checkDeadImages](/api/config/config-markdown#markdownimagecheckdeadimages) для автоматической проверки неработающих изображений.
 
 ```ts title="rspress.config.ts"
 import { defineConfig } from '@rspress/core';

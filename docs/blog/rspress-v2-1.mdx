@@ -137,7 +137,7 @@ npx -y agent-browser@latest --session rspress-webmcp --json batch "open https://
 
 Rspress также переэкспортирует все экспорты `@shikijs/transformers` из `@rspress/core/shiki-transformers`, поэтому вы можете импортировать дополнительные трансформеры без установки отдельного пакета.
 
-Используйте [`markdown.shiki.transformers`](/api/config/config-build#markdownshikitransformers), чтобы добавить трансформеры или настроить трансформер по умолчанию. Пользовательский трансформер с тем же именем `name` заменяет соответствующий трансформер по умолчанию, остальные сохраняются. Примеры см. в разделе [Трансформеры Shiki](/guide/use-mdx/code-blocks#shiki-transformers).
+Используйте [`markdown.shiki.transformers`](/api/config/config-markdown#markdownshikitransformers), чтобы добавить трансформеры или настроить трансформер по умолчанию. Пользовательский трансформер с тем же именем `name` заменяет соответствующий трансформер по умолчанию, остальные сохраняются. Примеры см. в разделе [Трансформеры Shiki](/guide/use-mdx/code-blocks#shiki-transformers).
 
 ## Встроенная карта сайта
 
@@ -166,7 +166,7 @@ export default defineConfig({
 
 ## Проверка внутренних якорей по умолчанию
 
-[`markdown.link.checkAnchors`](/api/config/config-build#markdownlinkcheckanchors) теперь по умолчанию имеет значение `true` вместо `false`. Rspress проверяет существование связанных разделов, находя устаревшие ссылки вроде `/guide/config#old-heading` после переименования заголовка.
+[`markdown.link.checkAnchors`](/api/config/config-markdown#markdownlinkcheckanchors) теперь по умолчанию имеет значение `true` вместо `false`. Rspress проверяет существование связанных разделов, находя устаревшие ссылки вроде `/guide/config#old-heading` после переименования заголовка.
 
 Проверка охватывает внутренние ссылки на текущую страницу, а также относительные и абсолютные ссылки на Markdown- и MDX-страницы, а внешние URL пропускает. Используйте `markdown.link.checkAnchors.excludes` для якорей, которые нельзя определить статически, например динамически создаваемых, или установите `checkAnchors: false`, чтобы отключить проверку.
 
