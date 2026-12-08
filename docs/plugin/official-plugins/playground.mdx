@@ -182,8 +182,8 @@ interface PlaygroundOptions {
 
 ### defaultRenderMode
 
-- **Тип:** `'pure' | 'playground'`
-- **По умолчанию:** `'pure'`
+- **Тип**: `'pure' | 'playground'`
+- **По умолчанию**: `'pure'`
 
 Настраивает поведение рендеринга по умолчанию для блоков кода, которые явно не объявляют `pure` или `playground`.
 
@@ -197,26 +197,29 @@ interface PlaygroundOptions {
 
 ### defaultDirection
 
-- **Тип:** `'horizontal' | 'vertical'`
-- **По умолчанию:** `'horizontal'`
+- **Тип**: `'horizontal' | 'vertical'`
+- **По умолчанию**: `'horizontal'`
 
 Настраивает направление макета [по умолчанию](#direction) редактора и области предварительного просмотра.
 
 ### editorPosition
 
-- **Тип:** `'left' | 'right'`
-- **По умолчанию:** `'left'`
+- **Тип**: `'left' | 'right'`
+- **По умолчанию**: `'left'`
 
 Настраивает положение редактора в горизонтальном макете (слева/справа).
 
 ### babelUrl
 
-- **Тип:** `string`
-- **По умолчанию:** `'https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.20/babel.min.js'`
+- **Тип**: `string`
+- **По умолчанию**: `'https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.20/babel.min.js'`
 
 Песочница использует `@babel/standalone` для компиляции демонстрационного кода. Вы можете изменить его на URL, предоставленный другими CDN, такими как unpkg, jsdelivr и т. д.
 
 ### monacoLoader
+
+- **Тип**: `Parameters<typeof loader.config>[0]`
+- **По умолчанию**: `{}`
 
 Настраивает поведение загрузчика monaco. По умолчанию загружается с [cdnjs.com](https://cdnjs.com/libraries/monaco-editor).
 
@@ -226,7 +229,8 @@ interface PlaygroundOptions {
 
 ### monacoOptions
 
-- **Тип:** [IStandaloneEditorConstructionOptions](https://microsoft.github.io/monaco-editor/typedoc/interfaces/editor_editor_api.editor.IStandaloneEditorConstructionOptions.html)
+- **Тип**: [IStandaloneEditorConstructionOptions](https://microsoft.github.io/monaco-editor/typedoc/interfaces/editor_editor_api.editor.IStandaloneEditorConstructionOptions.html)
+- **По умолчанию**: `{}`
 
 Настраивает опции Monaco Editor.
 
@@ -236,7 +240,8 @@ interface PlaygroundOptions {
 
 ### include
 
-- **Тип:** `Array<string | [string, string]>`
+- **Тип**: `Array<string | [string, string]>`
+- **По умолчанию**: `undefined`
 
 По умолчанию этот плагин автоматически сканирует все операторы import в демо; пакеты, не используемые в демо, нельзя использовать в песочнице. Если вы хотите добавить другие пакеты в песочницу, вы можете использовать параметр `include`:
 
@@ -253,7 +258,8 @@ pluginPlayground({
 
 ### render
 
-- **Тип:** `string`
+- **Тип**: `string`
+- **По умолчанию**: `''` (используется встроенный рендерер)
 
 Вы можете настроить файл рендеринга для отображения песочницы. Обратите внимание, что имя файла должно быть `Playground.(jsx?|tsx?)`.
 

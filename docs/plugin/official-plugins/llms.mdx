@@ -314,6 +314,7 @@ export interface LlmsFullTxt {
 ### include
 
 - **Тип**: `(context: { page: PageIndexInfo }) => boolean`
+- **По умолчанию**: `undefined` (без фильтра включения)
 
 Определяет, какие страницы включаются в процесс генерации. Обычно используется для упрощения файла `llms.txt`.
 
@@ -338,6 +339,7 @@ pluginLlms({
 ### exclude
 
 - **Тип**: `(context: { page: PageIndexInfo }) => boolean`
+- **По умолчанию**: `undefined` (без фильтра исключения)
 
 Определяет, какие страницы исключаются из генерации. Выполняется после применения `include`.
 

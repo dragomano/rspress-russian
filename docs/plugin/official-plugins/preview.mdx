@@ -239,14 +239,14 @@ interface PreviewOptions {
 interface IframeOptions {
   devPort?: number;
   builderConfig?: RsbuildConfig;
-  customEntry?: (meta: CustomEntry) => string;;
+  customEntry?: (meta: CustomEntry) => string;
 }
 ```
 
 ### defaultRenderMode
 
-- **Тип:** `'pure' | 'preview'`
-- **По умолчанию:** `'pure'`
+- **Тип**: `'pure' | 'preview'`
+- **По умолчанию**: `'pure'`
 
 Определяет поведение по умолчанию для блоков кода, в которых явно не указаны `pure` или `preview`.
 
@@ -260,8 +260,8 @@ interface IframeOptions {
 
 ### defaultPreviewMode
 
-- **Тип:** `'internal' | 'iframe-follow' | 'iframe-fixed'`
-- **По умолчанию:** `'internal'`
+- **Тип**: `'internal' | 'iframe-follow' | 'iframe-fixed'`
+- **По умолчанию**: `'internal'`
 
 Определяет [режим предпросмотра]](#preview-mode) по умолчанию для ` ```tsx preview`.
 
@@ -272,16 +272,22 @@ interface IframeOptions {
 
 ### iframeOptions
 
+- **Тип**: `IframeOptions`
+- **По умолчанию**: `{}`
+
 Для режимов iframe плагин запускает отдельный экземпляр Rsbuild (как для dev-сервера, так и для сборки), полностью изолированный от процесса компиляции документации Rspress.
 
 #### iframeOptions.devPort
 
-- **Тип:** `number`
-- **По умолчанию:** `7890`
+- **Тип**: `number`
+- **По умолчанию**: `7890`
 
 Настраивает порт dev-сервера для предпросмотра в iframe. Если указанный порт уже занят, плагин автоматически попробует следующий порт, до 20 попыток.
 
 #### iframeOptions.builderConfig
+
+- **Тип**: `RsbuildConfig`
+- **По умолчанию**: `{}`
 
 Настраивает параметры сборки Rsbuild для iframe, например, добавление глобальных стилей или скриптов.
 
@@ -308,6 +314,9 @@ export default defineConfig({
 ```
 
 #### iframeOptions.customEntry
+
+- **Тип**: `(meta: CustomEntry) => string`
+- **По умолчанию**: `undefined` (используется встроенная точка входа)
 
 Позволяет задать пользовательскую точку входа для поддержки других фреймворков, например Vue.
 
@@ -348,15 +357,15 @@ export default defineConfig({
 
 ### previewLanguages
 
-- **Тип:** `string[]`
-- **По умолчанию:** `['jsx', 'tsx']`
+- **Тип**: `string[]`
+- **По умолчанию**: `['jsx', 'tsx']`
 
 Определяет языки кода, для которых включён предпросмотр. Чтобы добавить поддержку других форматов (например, JSON или YAML), используйте эту опцию вместе с `previewCodeTransform`.
 
 ### previewCodeTransform
 
-- **Тип:** `(codeInfo: { language: string; code: string }) => string`
-- **По умолчанию:** `({ code }) => code`
+- **Тип**: `(codeInfo: { language: string; code: string }) => string`
+- **По умолчанию**: `({ code }) => code`
 
 Выполняет пользовательское преобразование кода перед предпросмотром.
 
