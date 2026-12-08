@@ -6,16 +6,12 @@ description: Быстро создайте проект Rspress с помощь�
 
 import { PackageManagerTabs } from '@rspress/core/theme';
 import { Prompt } from '@rspress/core/theme';
+import { quickStartPrompts } from '../../../theme/prompts/quickStart';
 
 <Prompt
   title="Запустите проект Rspress одной командой"
-  description="Скопируйте этот промпт и отправьте его своему ИИ-агенту. Он автоматически создаст для вас новый сайт Rspress."
-  prompt={`Создай проект Rspress, следуя официальному руководству по быстрому старту по адресу
-https://rspress.rs/guide/start/getting-started.md.
-
-1. Создай проект с помощью \`create rspress@latest\`.
-2. Установи зависимости.
-3. Запусти сервер разработки.`}
+  description="Скопируйте этот промпт и отправьте его своему ИИ-агенту, чтобы создать сайт, выбрать цвета темы и запустить сервер разработки."
+  prompt={quickStartPrompts.ru}
 />
 
 ## Подготовка окружения
