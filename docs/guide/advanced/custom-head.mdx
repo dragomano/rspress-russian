@@ -1,3 +1,7 @@
+---
+description: 'Теги head, которые Rspress добавляет автоматически, и их настройка для SEO и шаринга в социальных сетях.'
+---
+
 # Настройка тегов head / SEO
 
 Добавление тегов head (например, мета-тегов) на веб-страницы крайне важно для оптимизации SEO и корректного отображения при шаринге в социальных сетях. Например, протокол [Open Graph](https://ogp.me/) управляет тем, как страница будет выглядеть при публикации в соцсетях.
@@ -12,11 +16,12 @@
 | `<meta property="og:title" content="${title}">`                | Заголовок Open Graph, используется заголовок текущей страницы (если доступен)                               |
 | `<meta property="og:description" content="${description}">`    | Описание Open Graph, то же, что и выше                                                                      |
 | `<link rel="alternate" hreflang="${lang}" href="${url}">`      | Альтернативные языковые версии текущей страницы на многоязычных сайтах                                      |
+| `<link rel="sitemap" type="application/xml" href="${url}">`    | Указывает на `sitemap.xml` в продакшен-сборках, когда включена встроенная карта сайта. Чтобы отключить или настроить тег, см. [`sitemap.discovery.linkTag`](/api/config/config-basic#sitemapdiscoverylinktag). |
 | `<link rel="preload" href="${currentRouteChunk}" as="script">` | Оптимизация производительности, предварительно загружающая асинхронный модуль маршрута для текущей страницы |
 
 ## Как определяется описание \{#how-description-is-determined}
 
-По умолчанию Rspress извлекает первый содержательный абзац под заголовком `h1` в качестве описания страницы (см. [`markdown.extractDescription`](/api/config/config-build#markdownextractdescription)). Если результат извлечения вас не устраивает, вы можете указать поле `description` в [метаданных](/api/config/config-frontmatter#description), чтобы переопределить его:
+По умолчанию Rspress извлекает первый содержательный абзац под заголовком `h1` в качестве описания страницы (см. [`markdown.extractDescription`](/api/config/config-markdown#markdownextractdescription)). Если результат извлечения вас не устраивает, вы можете указать поле `description` в [метаданных](/api/config/config-frontmatter#description), чтобы переопределить его:
 
 ```md title="example.mdx"
 ---
