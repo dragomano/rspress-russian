@@ -142,8 +142,11 @@ export const apiDocgenI18n = {
 Плагин принимает объект следующего типа:
 
 ```ts
+type Entries = Record<string, string>;
+type ToolEntries = Record<'react-docgen-typescript' | 'documentation', Entries>;
+
 interface Options {
-  entries?: Record<string, string>;
+  entries?: Entries | ToolEntries;
   apiParseTool?: 'react-docgen-typescript' | 'documentation';
   appDir?: string;
   parseToolOptions?: ParseToolOptions;
@@ -152,18 +155,27 @@ interface Options {
 
 ### appDir
 
-`appDir` настраивает базовую директорию для парсинга. По умолчанию используется `process.cwd()`.
+- **Тип**: `string`
+- **По умолчанию**: `process.cwd()`
+
+Настраивает базовую директорию для парсинга.
 
 ### entries
 
-`entries` настраивает файлы для парсинга.
+- **Тип**: `Entries | ToolEntries`
+- **По умолчанию**: `{}`
+
+Задаёт файлы для парсинга. Передайте карту `Entries` напрямую или используйте `ToolEntries`, чтобы указать отдельную карту для каждого парсера.
 
 - Ключ — это идентификатор, используемый как атрибут `moduleName` компонента `API`.
 - Значение — относительный путь к парсируемому файлу.
 
 ### apiParseTool
 
-`apiParseTool` выбирает парсер. По умолчанию используется `react-docgen-typescript`:
+- **Тип**: `'react-docgen-typescript' | 'documentation'`
+- **По умолчанию**: `'react-docgen-typescript'`
+
+Выбирает парсер:
 
 - `react-docgen-typescript` используется для сценариев библиотек компонентов. Он парсит пропсы для генерации таблиц.
 
@@ -262,7 +274,7 @@ Returns **[string][1]** Приветственное сообщение.
 
 ### parseToolOptions
 
-`parseToolOptions` передает параметры выбранному парсеру. Его тип:
+- **Тип**:
 
 ```ts
 type ParseToolOptions = {
@@ -273,6 +285,10 @@ type ParseToolOptions = {
   documentation?: DocumentationArgs;
 };
 ```
+
+- **По умолчанию**: `{}`
+
+Передаёт параметры выбранному парсеру.
 
 Смотрите [ParserOptions](https://github.com/styleguidist/react-docgen-typescript/blob/b7ea0a235efb7c78a1158ca12d864de2bc2ee30e/src/parser.ts#L84-L95) и [DocumentationArgs](https://github.com/documentationjs/documentation/blob/master/docs/NODE_API.md#parameters-1) для доступных параметров.
 
