@@ -31,7 +31,7 @@ console.log('Привет, мир');
 Вы можете добавить заголовок к блоку кода с помощью атрибута `title="..."`.
 
 ````mdx
-```jsx title="src/components/HelloCodeBlockTitle.tsx"
+```jsx title="Пример React-компонента"
 const HelloCodeBlockTitle = props => {
   return <h1>Блок кода с заголовком</h1>;
 };
@@ -40,11 +40,31 @@ const HelloCodeBlockTitle = props => {
 
 Это отображается как:
 
-```jsx title="src/components/HelloCodeBlockTitle.tsx"
+```jsx title="Пример React-компонента"
 const HelloCodeBlockTitle = props => {
   return <h1>Блок кода с заголовком</h1>;
 };
 ```
+
+## Имя файла \{#filename}
+
+Используйте `filename`, чтобы отобразить имя файла или путь над блоком кода.
+
+````mdx
+```ts filename="index.ts"
+export const greeting = 'Привет';
+```
+````
+
+Это отображается как:
+
+```ts filename="index.ts"
+export const greeting = 'Привет';
+```
+
+В отличие от `title`, `filename` также добавляет иконку файла. Rspress сначала сопоставляет имя файла или расширение, а затем использует язык блока кода. Чтобы загрузить код из файла, используйте [`file`](#file-code-block).
+
+См. [Встроенные иконки](/ui/icons/), чтобы заменить встроенные иконки файлов.
 
 ## Блок кода из файла \{#file-code-block}
 
@@ -201,7 +221,7 @@ function hello() {
 }
 ```
 
-Вы также можете включить нумерацию строк глобально, указав опцию [`showLineNumbers`](/api/config/config-build#markdownshowlinenumbers) в конфигурации:
+Вы также можете включить нумерацию строк глобально, указав опцию [`showLineNumbers`](/api/config/config-markdown#markdownshowlinenumbers) в конфигурации:
 
 ```ts title="rspress.config.ts"
 export default {
@@ -240,7 +260,7 @@ const longLine = 'Это очень длинная строка кода, кот
 const longLine = 'Это очень длинная строка кода, которая будет переноситься по словам, когда указан мета-атрибут wrapCode';
 ```
 
-Вы также можете включить перенос длинных строк глобально, указав опцию [`defaultWrapCode`](/api/config/config-build#markdowndefaultwrapcode) в конфигурации:
+Вы также можете включить перенос длинных строк глобально, указав опцию [`defaultWrapCode`](/api/config/config-markdown#markdowndefaultwrapcode) в конфигурации:
 
 ```ts title="rspress.config.ts"
 export default {
@@ -266,7 +286,7 @@ const longLine = 'Этот блок кода не будет переносит�
 
 - **`fold`**: сворачиваемый блок кода с кнопкой разворачивания. Высота по умолчанию 300px.
 - **`height=X`**: фиксированная высота с вертикальной полосой прокрутки. Если используется вместе с `fold`, блок кода будет сворачиваться до указанной высоты.
-- **Без мета-атрибутов**: полностью развёрнут по умолчанию. Вы можете изменить это глобально через [`markdown.defaultCodeOverflow`](/api/config/config-build#markdowndefaultcodeoverflow).
+- **Без мета-атрибутов**: полностью развёрнут по умолчанию. Вы можете изменить это глобально через [`markdown.defaultCodeOverflow`](/api/config/config-markdown#markdowndefaultcodeoverflow).
 
 ### Сворачивание
 
@@ -388,7 +408,7 @@ function test() {
 
 Rspress использует [Shiki](https://shiki.style) для подсветки кода на этапе компиляции, что даёт широкие возможности по кастомизации блоков кода.
 
-Rspress включает несколько встроенных трансформеров из пакета [@shikijs/transformers](https://shiki.style/packages/transformers). Вы также можете добавить собственные трансформеры через [`markdown.shiki.transformers`](../../api/config/config-build.mdx#markdownshikitransformers).
+Rspress включает несколько встроенных трансформеров из пакета [@shikijs/transformers](https://shiki.style/packages/transformers). Вы также можете добавить собственные трансформеры через [`markdown.shiki.transformers`](../../api/config/config-markdown.mdx#markdownshikitransformers).
 
 ### transformerNotationWordHighlight
 
