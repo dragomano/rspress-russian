@@ -147,15 +147,21 @@ export interface PluginTwoslashOptions {
 
 ### explicitTrigger
 
-Параметр `explicitTrigger` определяет, нужно ли явно активировать возможности Twoslash. По умолчанию: `true`.
+- **Тип**: `boolean`
+- **По умолчанию**: `true`
 
-- Если установить `false` — все блоки кода TypeScript будут обрабатываться Twoslash автоматически.
-- Если установить `true` — обрабатываться будут только те блоки кода, в которых указан тег `twoslash`.
+Управляет тем, какие блоки кода TypeScript обрабатывает Twoslash. Установите `false`, чтобы обрабатывать все блоки кода TypeScript, или `true`, чтобы обрабатывать только блоки с меткой `twoslash`.
 
 ### cache
 
-Параметр `cache` включает кэширование языковых серверов TypeScript в зависимости от опций компилятора при вызове [createTwoslasher](https://twoslash.netlify.app/refs/api#createtwoslasher). По умолчанию: `true`.
+- **Тип**: `boolean`
+- **По умолчанию**: `true`
+
+Кэширует языковые серверы TypeScript в зависимости от опций компилятора при вызове [createTwoslasher](https://twoslash.netlify.app/refs/api#createtwoslasher).
 
 ### twoslashOptions
 
-Параметр `twoslashOptions` позволяет передавать любые опции непосредственно в Twoslash. С его помощью можно настраивать поведение Twoslash, включая опции компилятора TypeScript и другие параметры.
+- **Тип**: `TwoslashOptions`
+- **По умолчанию**: `undefined`
+
+Передаёт опции в Twoslash, включая опции компилятора TypeScript.
