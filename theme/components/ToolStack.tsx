@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLang } from '@rspress/core/runtime';
-import { ToolStack as BaseToolStack } from '@rstack-dev/doc-ui/tool-stack';
+import { ToolStack as BaseToolStack } from '@rstackjs/doc-ui/tool-stack';
 import styles from './ToolStack.module.scss';
 
 const dict: Record<string, string> = {
@@ -50,7 +50,7 @@ export function ToolStack() {
 
   return (
     <div className={styles.root} ref={ref}>
-      <BaseToolStack lang="en" />
+      <BaseToolStack lang="en" current="rspress" />
     </div>
   );
 }

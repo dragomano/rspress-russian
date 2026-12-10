@@ -5,7 +5,7 @@ import { supportedPreviewExports } from './types';
 const guides = {
   en: 'https://rspress.rs/guide/basic/custom-theme.md',
   zh: 'https://rspress.rs/zh/guide/basic/custom-theme.md',
-  ru: 'https://dragomano.github.io/rspress-russian/guide/basic/custom-theme.md',
+  ru: 'https://rspress.rs/guide/basic/custom-theme.md',
 };
 
 /** One installation template, not theme-authored promotional copy. */

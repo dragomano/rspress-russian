@@ -4,18 +4,18 @@ import {
   DocLayout as BasicDocLayout,
   HomeHero as BasicHomeHero,
   HomeLayout as BasicHomeLayout,
-  PackageManagerTabs,
   type DocLayoutProps,
   type HomeHeroProps,
   type HomeLayoutProps,
 } from '@rspress/core/theme-original';
-import { NavIcon } from '@rstack-dev/doc-ui/nav-icon';
+import { NavIcon } from '@rstackjs/doc-ui/nav-icon';
 import { CssModificationProvider } from '../components/CssModificationContext';
 import { CssStyleSync } from '../components/CssStyleSync';
 import { SlotPreview, SlotPreviewLayout } from '../components/SlotPreview';
 import { Callout, Prompt, Tag } from './components';
 import { BlogBackButton } from './components/BlogBackButton';
 import { HeroInteractive } from './components/HeroInteractive';
+import { HomeInstall } from './components/HomeInstall';
 import { HomeSections } from './components/HomeSections';
 import { ToolStack } from './components/ToolStack';
 import { PresetOutline } from './components/PresetDocChrome';
@@ -37,11 +37,7 @@ function HomeLayout(props: HomeLayoutProps) {
           <ToolStack />
         </SlotPreview>
       }
-      afterHeroActions={
-        <div className="rp-doc home-install">
-          <PackageManagerTabs command="create rspress@latest" />
-        </div>
-      }
+      afterHeroActions={<HomeInstall />}
     />
   );
 }
