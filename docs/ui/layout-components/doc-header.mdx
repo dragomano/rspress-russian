@@ -1,0 +1,88 @@
+---
+description: 'Компонент DocHeader для заголовка страницы документации: отрисовывает H1-заголовок, метки из метаданных и действия LLMs.'
+overviewHeaders: []
+---
+
+# DocHeader
+
+`DocHeader` отрисовывает область заголовка страницы документации: объединяет заголовок `<h1>`, метку `tag` из метаданных и встроенные действия LLMs (`LlmsCopyButton` и `LlmsViewOptions`), не добавляя лишних обёрток вокруг `<h1>`.
+
+## Использование
+
+Этот компонент автоматически отрисовывается стандартным MDX-компонентом `h1` и обычно не требует ручного использования.
+
+### Настройка через пропсы
+
+Оберните `DocHeader` из `@rspress/core/theme-original` в своей теме, чтобы добавить контент перед заголовком или после него, а также чтобы переопределить или скрыть встроенные области `tag` и `actions`:
+
+```tsx filename="theme/index.tsx"
+import {
+  DocHeader as BasicDocHeader,
+  type DocHeaderProps,
+} from '@rspress/core/theme-original';
+
+export function DocHeader(props: DocHeaderProps) {
+  return (
+    <BasicDocHeader
+      {...props}
+      beforeTitle={<div className="status-badge">Только для внутреннего использования</div>}
+      tag={null}
+    />
+  );
+}
+
+export * from '@rspress/core/theme-original';
+```
+
+### Настройка через eject
+
+Чтобы получить полный контроль над структурой DOM и расположением элементов (например, разместить `LlmsCopyButton` справа от заголовка или вынести `Tag` в отдельную строку метаданных), извлеките компонент:
+
+```bash
+npx rspress eject DocHeader
+```
+
+Затем переэкспортируйте его из `theme/index.tsx` и отредактируйте `theme/components/DocHeader/index.tsx`:
+
+```tsx filename="theme/components/DocHeader/index.tsx" file="<root>/node_modules/@rspress/core/dist/theme/components/DocHeader/index.js"
+
+```
+
+## Пропсы
+
+`DocHeaderProps` расширяет `React.ComponentProps<'h1'>` следующими необязательными пропсами:
+
+### beforeTitle
+
+- **Тип**: `React.ReactNode`
+- **По умолчанию**: `undefined`
+
+Необязательный контент, который отрисовывается перед заголовком.
+
+### afterTitle
+
+- **Тип**: `React.ReactNode`
+- **По умолчанию**: `undefined`
+
+Необязательный контент, который отрисовывается после заголовка и действий.
+
+### tag
+
+- **Тип**: `React.ReactNode`
+- **По умолчанию**: `<Tag tag={frontmatter.tag} />`
+
+Пользовательский элемент метки, который отрисовывается внутри заголовка. Передайте `null` или `false`, чтобы скрыть метку по умолчанию.
+
+### actions
+
+- **Тип**: `React.ReactNode`
+- **По умолчанию**: `<LlmsContainer>` с `LlmsCopyButton` и `LlmsViewOptions`, когда включено `themeConfig.llmsUI.placement: 'title'`
+
+Пользовательская область действий. Передайте `null` или `false`, чтобы скрыть действия по умолчанию.
+
+## Включённые компоненты
+
+`DocHeader` состоит из следующих компонентов:
+
+- [Tag](/ui/layout-components/tag) — отображает метки из метаданных
+- `LlmsContainer` / `LlmsCopyButton` / `LlmsViewOptions` — отображает копирование Markdown и действия для ИИ-инструментов
