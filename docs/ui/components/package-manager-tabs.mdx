@@ -33,6 +33,7 @@ import { PackageManagerTabs } from '@rspress/core/theme';
     pnpm: 'pnpm create rspress@latest',
     bun: 'bun create rspress@latest',
     deno: 'deno init --npm rspress@latest',
+    vlt: 'vlt create rspress@latest',
   }}
 />
 ```
@@ -62,12 +63,12 @@ type PackageManagerTabProps = (
   | {
       command: string;
       /**
-       * Если true, использовать локальное выполнение пакета (npx <pkg>, yarn <pkg>, pnpm <pkg>, bun <pkg>, deno run <pkg>).
+       * Если true, использовать локальное выполнение пакета (npx <pkg>, yarn <pkg>, pnpm <pkg>, bun <pkg>, deno run <pkg>, vlx <pkg>).
        * Для пакетов, установленных в node_modules.
        */
       exec?: boolean;
       /**
-       * Если true, использовать удалённое выполнение пакета (npx, yarn dlx, pnpm dlx, bunx, deno run).
+       * Если true, использовать удалённое выполнение пакета (npx, yarn dlx, pnpm dlx, bunx, deno run, vlx).
        * Для скачивания и прямого запуска пакетов без локальной установки.
        * Имеет приоритет над exec.
        */
@@ -81,6 +82,7 @@ type PackageManagerTabProps = (
         pnpm?: string;
         bun?: string;
         deno?: string;
+        vlt?: string;
       };
       exec?: never;
       dlx?: never;
@@ -101,8 +103,9 @@ type PackageManagerTabProps = (
 
 :::tip
 
-- Когда `command` является строкой, компонент автоматически добавляет префикс соответствующей команды менеджера пакетов и по умолчанию отображает вкладки npm, yarn, pnpm, bun и deno.
+- Когда `command` является строкой, компонент автоматически добавляет префикс соответствующей команды менеджера пакетов и по умолчанию отображает вкладки npm, yarn, pnpm, bun, deno и vlt.
 - Для команд установки вкладки yarn, pnpm, bun и deno автоматически заменяют `install` на `add`.
 - Во вкладке deno для пакетов без явного указания источника автоматически добавляется префикс `npm:`.
+- Во вкладке vlt для команд `vlx` с флагами автоматически добавляется `--` после `vlx`, чтобы флаги передавались пакету.
 
 :::
