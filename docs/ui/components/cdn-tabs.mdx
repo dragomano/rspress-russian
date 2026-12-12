@@ -1,5 +1,5 @@
 ---
-description: Компонент CdnTabs для отображения CSS- и JavaScript-файлов, размещённых на CDN.
+description: Отображение CSS- и JavaScript-файлов из встроенных или пользовательских CDN-провайдеров с помощью CdnTabs.
 overviewHeaders: []
 ---
 
@@ -8,7 +8,7 @@ import { VersionBadge } from '@components/VersionBadge';
 
 # CdnTabs
 
-<VersionBadge version="2.1.0" />
+<VersionBadge version="2.2.0" />
 
 `CdnTabs` генерирует CDN-ссылки и HTML-теги для CSS- и JavaScript-файлов npm-пакета. По умолчанию отображаются вкладки jsDelivr и unpkg.
 
@@ -44,19 +44,61 @@ import { CdnTabs } from '@rspress/core/theme';
 />
 ```
 
-Все компоненты `CdnTabs` используют группу вкладок `cdn`, поэтому выбранная вкладка синхронизируется между ними.
+Компоненты, которые используют только встроенные провайдеры, совместно используют группу вкладок `cdn`.
+
+## Добавление пользовательского CDN
+
+Используйте `additionalTabs`, чтобы добавить пользовательские провайдеры после встроенных вкладок:
+
+```mdx preview filename="index.mdx"
+import { CdnTabs, IconJsdelivr, SvgWrapper } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) =>
+        `https://fastly.jsdelivr.net/npm/${packageName}/${file}`,
+      icon: (
+        <SvgWrapper
+          icon={IconJsdelivr}
+          width="1em"
+          height="1em"
+          aria-hidden="true"
+        />
+      ),
+    },
+  ]}
+/>
+```
+
+Используйте уникальное `name` для каждого провайдера. Оно также служит названием вкладки, если `label` не указан. Используйте `cdns={[]}`, чтобы отобразить только пользовательские провайдеры.
+
+`getUrl` получает URL-кодированное имя пакета с версией и путь к файлу, при этом `@` и `/` сохраняются. Компоненты с пользовательскими провайдерами синхронизируют выбранную вкладку только тогда, когда используют одинаковые имена провайдеров в одинаковом порядке.
 
 ## Пропсы
 
 ```ts
 type CdnName = 'jsdelivr' | 'unpkg';
 
+type CdnProvider = {
+  name: string;
+  label?: string;
+  getUrl: (packageName: string, file: string) => string;
+  icon?: React.ReactNode;
+};
+
 type CdnTabsProps = {
   /** Название пакета и версия, например `bootstrap@5`. */
   package: string;
   /** Пути к CSS- и JavaScript-ресурсам относительно корня пакета. */
   files: ReadonlyArray<string>;
-  /** CDN для отображения, в порядке вкладок. По умолчанию jsDelivr и unpkg. */
+  /** Встроенные CDN для отображения, в порядке вкладок. По умолчанию jsDelivr и unpkg. */
   cdns?: ReadonlyArray<CdnName>;
+  /** Пользовательские провайдеры, добавляемые после встроенных вкладок. */
+  additionalTabs?: ReadonlyArray<CdnProvider>;
 };
 ```
