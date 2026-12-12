@@ -6,6 +6,7 @@ tag: theme-only
 # Встроенные иконки
 
 import { SvgWrapper, SourceCode } from '@rspress/core/theme';
+import { VersionBadge } from '../../../components/VersionBadge';
 
 Когда Rspress использует иконки, он применяет компонент `SvgWrapper` для их рендеринга. Этот компонент поддерживает иконку в виде URL или в виде React-компонента, полученного через svgr:
 
@@ -47,6 +48,7 @@ import {
   IconPnpm,
   IconBun,
   IconDeno,
+  IconVlt,
   IconJsdelivr,
   IconUnpkg,
   IconArrowDown,
@@ -75,6 +77,47 @@ import {
   IconTitle,
   IconWrap,
   IconWrapped,
+  IconCodeAstro,
+  IconCodeBiome,
+  IconCodeC,
+  IconCodeCpp,
+  IconCodeCss,
+  IconCodeDocker,
+  IconCodeEnv,
+  IconCodeEslint,
+  IconCodeFile,
+  IconCodeGit,
+  IconCodeGo,
+  IconCodeGraphql,
+  IconCodeHtml,
+  IconCodeJava,
+  IconCodeJavaScript,
+  IconCodeJson,
+  IconCodeLess,
+  IconCodeMarkdown,
+  IconCodeMdx,
+  IconCodeNode,
+  IconCodePrettier,
+  IconCodePython,
+  IconCodeReact,
+  IconCodeReactTs,
+  IconCodeRstack,
+  IconCodeRust,
+  IconCodeSass,
+  IconCodeShell,
+  IconCodeSql,
+  IconCodeSvelte,
+  IconCodeSvg,
+  IconCodeTailwind,
+  IconCodeToml,
+  IconCodeTsConfig,
+  IconCodeTypeScript,
+  IconCodeTypeScriptDef,
+  IconCodeVite,
+  IconCodeVue,
+  IconCodeWebpack,
+  IconCodeXml,
+  IconCodeYaml,
 } from '@rspress/core/theme';
 
 export default () => {
@@ -94,6 +137,7 @@ export default () => {
             IconPnpm,
             IconBun,
             IconDeno,
+            IconVlt,
             IconJsdelivr,
             IconUnpkg,
           ],
@@ -129,6 +173,52 @@ export default () => {
             IconWrapped,
           ],
         },
+        {
+          label: 'Иконки файлов в блоках кода',
+          icons: [
+            IconCodeFile,
+            IconCodeTypeScript,
+            IconCodeTypeScriptDef,
+            IconCodeJavaScript,
+            IconCodeReact,
+            IconCodeReactTs,
+            IconCodeJson,
+            IconCodeNode,
+            IconCodeTsConfig,
+            IconCodeRstack,
+            IconCodeHtml,
+            IconCodeCss,
+            IconCodeSass,
+            IconCodeLess,
+            IconCodeMarkdown,
+            IconCodeMdx,
+            IconCodeVue,
+            IconCodeSvelte,
+            IconCodeAstro,
+            IconCodeVite,
+            IconCodeWebpack,
+            IconCodeTailwind,
+            IconCodeEslint,
+            IconCodeBiome,
+            IconCodePrettier,
+            IconCodeYaml,
+            IconCodeToml,
+            IconCodeShell,
+            IconCodeRust,
+            IconCodeGo,
+            IconCodePython,
+            IconCodeJava,
+            IconCodeC,
+            IconCodeCpp,
+            IconCodeDocker,
+            IconCodeGit,
+            IconCodeEnv,
+            IconCodeSvg,
+            IconCodeGraphql,
+            IconCodeSql,
+            IconCodeXml,
+          ],
+        },
       ].map(({ label, icons }) => (
         <div key={label}>
           <div style={{ fontSize: 12, fontWeight: 500, marginBottom: 8 }}>
@@ -143,5 +233,22 @@ export default () => {
       ))}
     </div>
   );
+};
+```
+
+## Добавление иконок для других имён файлов и расширений
+
+<VersionBadge version="2.2.0" />
+
+При использовании [`filename`](/guide/use-mdx/code-blocks#filename) вы можете добавить иконки для имён файлов и расширений, для которых нет отдельной иконки, экспортировав `codeBlockIcons` из `theme/index.tsx`. Например, `justfile` соответствует блоку кода с `filename="justfile"`, а `.zig` — любому имени файла, оканчивающемуся на `.zig`, например `main.zig`.
+
+```tsx filename="theme/index.tsx"
+import IconJust from './assets/just.svg';
+import IconZig from './assets/zig.svg';
+
+export * from '@rspress/core/theme-original';
+export const codeBlockIcons = {
+  justfile: IconJust,
+  '.zig': IconZig,
 };
 ```
