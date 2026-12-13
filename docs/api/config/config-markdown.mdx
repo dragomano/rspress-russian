@@ -2,6 +2,8 @@
 description: 'Настройка синтаксиса Markdown и MDX в Rspress: плагины remark и rehype, подсветка Shiki, проверка ссылок и глобальные MDX-компоненты.'
 ---
 
+import { VersionBadge } from '../../../components/VersionBadge';
+
 # Конфигурация Markdown
 
 Используйте `markdown`, чтобы расширить синтаксис Markdown и MDX, настроить подсветку кода, проверять ссылки и изображения и регистрировать глобальные MDX-компоненты.
@@ -226,6 +228,8 @@ export type RemarkImageOptions = {
 Настройка проверки изображений и их размеров.
 
 ### markdown.image.addDimensions
+
+<VersionBadge version="2.2.0" />
 
 - **Тип**: `boolean | { remote?: { origins: string[]; timeout?: number }; sizes?: Record<string, { width: number; height: number }> }`
 - **По умолчанию**: `false`
